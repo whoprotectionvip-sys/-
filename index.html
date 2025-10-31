@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سيارتي - عرض السيارات المستعملة</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo-header">
+      <img src="https://via.placeholder.com/60x60/000000/FFD700?text=🦁" alt="لوغو الأسد">
+      <div class="header-text">
+        <h1>سيارتي 🚗</h1>
+        <p>الأول في العراق لعرض السيارات بجميع أنواعها</p>
+        <a href="https://wa.me/9647746881475" target="_blank" class="fixed-whatsapp">تواصل عبر واتساب: 07746881475</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter">
+    <p class="all-provinces">جميع المحافظات</p>
+    <select id="typeFilter">
+      <option value="">الكل</option>
+      <option value="صالون">صالون</option>
+      <option value="SUV">SUV</option>
+      <option value="بيك أب">بيك أب</option>
+    </select>
+    <select id="sortFilter">
+      <option value="">ترتيب حسب</option>
+      <option value="asc">السعر من الأقل للأعلى</option>
+      <option value="desc">السعر من الأعلى للأقل</option>
+    </select>
+  </section>
+
+  <section id="car-list" class="car-list"></section>
+
+  <section class="add-car-section">
+    <h2>أضف سيارتك الآن</h2>
+    <form id="addCarForm">
+      <input type="text" id="newTitle" placeholder="اسم السيارة" required>
+      <input type="number" id="newPrice" placeholder="السعر بالدينار العراقي" required>
+      <input type="text" id="newLocation" placeholder="المحافظة" required>
+      <select id="newType" required>
+        <option value="">اختر النوع</option>
+        <option value="صالون">صالون</option>
+        <option value="SUV">SUV</option>
+        <option value="بيك أب">بيك أب</option>
+      </select>
+      <input type="file" id="newImageFile" accept="image/*" required>
+      <input type="text" id="newContact" placeholder="رقم واتساب أو هاتف" required>
+      <textarea id="newDescription" placeholder="وصف السيارة" required></textarea>
+      <button type="submit">نشر سيارتك الآن</button>
+    </form>
+  </section>
+
+  <template id="car-template">
+    <div class="car-card">
+      <img src="" alt="صورة السيارة">
+      <div class="car-info">
+        <h3 class="car-title"></h3>
+        <p class="car-price"></p>
+        <p class="car-location"></p>
+        <p class="car-type"></p>
+        <p class="car-description"></p>
+        <a href="#" class="contact-btn" target="_blank">تواصل عبر واتساب</a>
+        <a href="#" class="call-btn">اتصل بالبائع</a>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
